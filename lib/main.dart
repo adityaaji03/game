@@ -1,3 +1,6 @@
+import 'package:flame/game.dart';
+import 'game/fruit_catcher_game.dart';
+
 import 'package:flutter/material.dart';
 
 void main() {
@@ -21,11 +24,19 @@ class GameScreen extends StatefulWidget {
 }
 
 class _GameScreenState extends State<GameScreen> {
+  late FruitCatcherGame game;
 
   final ValueNotifier<int> counter = ValueNotifier(0);
 
+@override
+  void initState() {
+    super.initState();
+    game = FruitCatcherGame(); // inisialisasi game disini
+  }
+
   @override
   Widget build(BuildContext context) {
+    
     return Scaffold(
       body: Stack(
         children: [
