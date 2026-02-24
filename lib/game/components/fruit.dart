@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flame/collisions.dart';
 import '../fruit_catcher_game.dart';
 import 'basket.dart';
+import 'package:flame_audio/flame_audio.dart';
 
 class Fruit extends PositionComponent
     with HasGameRef<FruitCatcherGame>, CollisionCallbacks {
@@ -23,6 +24,7 @@ class Fruit extends PositionComponent
     super.onCollision(intersectionPoints, other);
 
     if (other is Basket) {
+       FlameAudio.play('sfx.wav'); 
       gameRef.incrementScore();
       removeFromParent();
     }
