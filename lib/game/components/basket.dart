@@ -1,7 +1,10 @@
 import 'package:flame/components.dart';
 import 'package:flutter/material.dart';
+import 'package:flame/collisions.dart';
+import 'package:flame/events.dart';
 
-class Basket extends PositionComponent {
+class Basket extends PositionComponent
+    with HasGameRef, CollisionCallbacks, DragCallbacks {
   Basket() : super(size: Vector2(80, 60));
 
   @override
@@ -9,6 +12,14 @@ class Basket extends PositionComponent {
     await super.onLoad();
     position = Vector2(200, 600);
     anchor = Anchor.center;
+    add(RectangleHitbox());
+  }
+  @override
+  void onDragUpdate(DragUpdateEvent event) {
+    position.x += event.localDelta.x;
+
+    // Biar nggak keluar layar
+    position.x = position.x.clamp(size.x / 2, gameRef.size.x - size.x / 2);
   }
 
   @override

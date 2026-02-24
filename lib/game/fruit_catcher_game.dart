@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'components/basket.dart';
 import 'components/fruit.dart';
 
-class FruitCatcherGame extends FlameGame {
+class FruitCatcherGame extends FlameGame with HasCollisionDetection {
   final ValueNotifier<int> scoreNotifier = ValueNotifier<int>(0);
 
   @override
