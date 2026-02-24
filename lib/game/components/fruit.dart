@@ -1,8 +1,12 @@
 import 'dart:math';
 import 'package:flame/components.dart';
 import 'package:flutter/material.dart';
+import 'package:flame/collisions.dart';
+import '../fruit_catcher_game.dart';
+import 'basket.dart';
 
-class Fruit extends PositionComponent {
+class Fruit extends PositionComponent
+    with HasGameRef<FruitCatcherGame>, CollisionCallbacks {
   final double fallSpeed = 200;
   final Random random = Random();
 
@@ -12,6 +16,16 @@ class Fruit extends PositionComponent {
   Future<void> onLoad() async {
     await super.onLoad();
     anchor = Anchor.center;
+    add(CircleHitbox());
+  }
+  @override
+  void onCollision(Set<Vector2> intersectionPoints, PositionComponent other) {
+    super.onCollision(intersectionPoints, other);
+
+    if (other is Basket) {
+      gameRef.incrementScore();
+      removeFromParent();
+    }
   }
 
   @override
