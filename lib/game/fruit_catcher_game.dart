@@ -19,7 +19,7 @@ class FruitCatcherGame extends FlameGame with HasCollisionDetection {
     // Tambah basket
     add(Basket());
 
-    // Spawn buah tiap 1 detik (REKOMENDASI STABIL)
+   
     add(TimerComponent(period: 1, repeat: true, onTick: spawnFruit));
   }
 

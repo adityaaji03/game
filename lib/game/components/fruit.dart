@@ -34,10 +34,10 @@ class Fruit extends PositionComponent
   void update(double dt) {
     super.update(dt);
 
-    // Gerak ke bawah
+   
     position.y += fallSpeed * dt;
 
-    // Hapus kalau sudah lewat bawah layar
+    
     if (position.y > 1000) {
       removeFromParent();
     }

@@ -18,7 +18,7 @@ class Basket extends PositionComponent
   void onDragUpdate(DragUpdateEvent event) {
     position.x += event.localDelta.x;
 
-    // Biar nggak keluar layar
+    
     position.x = position.x.clamp(size.x / 2, gameRef.size.x - size.x / 2);
   }
 
